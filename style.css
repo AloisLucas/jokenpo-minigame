@@ -1,0 +1,82 @@
+
+  /* Fundo e letra da página toda */
+  body {
+    background-color: #f2f2f2;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  /* Título */
+  h1 {
+    color: #2c3e50;
+    font-size: 40px;
+  }
+
+  /* Botões de pedra, papel e tesoura */
+  .escolha {
+    width: 120px;
+    height: 120px;
+    font-size: 18px;
+    background-color: white;
+    color: #2c3e50;
+    border: 2px solid #2c3e50;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Quando passa o mouse no botão, muda a cor */
+  .escolha:hover {
+    background-color: #dfe9f3;
+  }
+
+  /* Emoji grande dentro do botão */
+  .emoji {
+    font-size: 50px;
+  }
+
+  /* Emoji das mãos na tela */
+  .mao {
+    font-size: 50px;
+    display: inline-block;
+  }
+
+  /* Animação: a mão gira de um lado para o outro (o JavaScript usa essa classe) */
+  .balancar {
+    animation-name: girar;
+    animation-duration: 1s;
+  }
+
+  @keyframes girar {
+    0%   { transform: rotate(0deg); }
+    50%  { transform: rotate(30deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* Texto do resultado */
+  #resultado {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 20px;
+  }
+
+  /* Cores do resultado */
+  .vitoria { color: #27ae60; }
+  .derrota { color: #c0392b; }
+  .empate  { color: #7f8c8d; }
+
+  /* Botão de reiniciar */
+  #reiniciar {
+    background-color: #2c3e50;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  #reiniciar:hover {
+    background-color: #3d566e;
+  }
+
