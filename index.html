@@ -1,15 +1,66 @@
 <!doctype html>
-<html lang="en">
+<!-- Indica ao navegador que este arquivo usa HTML5 -->
+<html lang="pt-BR">
+  <!-- lang="pt-BR": informa o idioma da página (ajuda leitores de tela e tradutores) -->
   <head>
+    <!-- O <head> guarda informações da página que não aparecem na tela -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JoKenPô</title>
+    <!-- charset: permite usar acentos e emojis corretamente -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport: faz a página se ajustar bem em celulares -->
+    <title>Jokenpô</title>
+    <!-- Texto que aparece na aba do navegador -->
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
-    <header id="cabecalho">
-      <h1>JoKenPô</h1>
-    </header>
-    <main></main>
-    <button>Jogar</button>
+    <!-- ================= HTML: estrutura visível da página ================= -->
+    <main>
+      <h1>Jokenpô</h1>
+      <p class="sub">
+        Escolha pedra, papel ou tesoura e jogue contra o computador.
+      </p>
+
+      <!-- Os 3 botões de escolha.
+       data-jogada guarda qual é a jogada de cada botão; o JavaScript lê esse valor. -->
+      <div class="escolhas" id="escolhas">
+        <button class="escolha" data-jogada="pedra">
+          <span class="emoji">✊</span>Pedra
+        </button>
+        <button class="escolha" data-jogada="papel">
+          <span class="emoji">✋</span>Papel
+        </button>
+        <button class="escolha" data-jogada="tesoura">
+          <span class="emoji">✌️</span>Tesoura
+        </button>
+      </div>
+
+      <!-- Arena: mostra a mão do jogador e a do computador.
+       aria-live="polite" faz leitores de tela anunciarem as mudanças. -->
+      <div class="arena" aria-live="polite">
+        <div class="lado">
+          <small>Você</small><span class="mao" id="maoJogador">❔</span>
+        </div>
+        <div class="vs">VS</div>
+        <div class="lado">
+          <small>Computador</small
+          ><span class="mao" id="maoComputador">❔</span>
+        </div>
+      </div>
+
+      <!-- Campo resultado: o JS troca o texto aqui -->
+      <div id="resultado" aria-live="polite">Faça sua jogada!</div>
+
+      <!-- Placar: os números começam em 0 e o JS atualiza pelos ids -->
+      <div class="placar">
+        <div><strong id="pVitorias">0</strong> Vitórias</div>
+        <div><strong id="pEmpates"> 0</strong> Empates</div>
+        <div><strong id="pDerrotas"> 0</strong> Derrotas</div>
+      </div>
+
+      <!-- Botão para reiniciar o jogo -->
+      <button id="reiniciar">Reiniciar jogo</button>
+    </main>
   </body>
 </html>
